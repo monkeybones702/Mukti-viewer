@@ -14,7 +14,8 @@ enum class FeedType(val label: String, val badgeColorHex: Long) {
 enum class LoginState(val label: String) {
     LOGGED_OUT("Guest"),
     LOGGING_IN("Authenticating"),
-    LOGGED_IN("Authenticated")
+    LOGGED_IN("Authenticated"),
+    FAILED_REQUIRES_PIP("Requires PiP")
 }
 
 enum class FeedHealthStatus(val label: String, val badgeHex: Long) {

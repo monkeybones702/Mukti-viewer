@@ -141,9 +141,9 @@ fun MultiStreamScreen(
     // Toast listener
     LaunchedEffect(Unit) {
         viewModel.uiEvents.collect { event ->
-            if (event is StreamUiEvent.ShowToast) {
-                Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
-            }
+            // if (event is StreamUiEvent.ShowToast) {
+            //    Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
+            // }
         }
     }
 
@@ -209,7 +209,7 @@ fun MultiStreamScreen(
 
                         // Fit Entire Phone Screen Toggle
                         IconButton(
-                            onClick = { viewModel.toggleFitEntirePhoneScreen() },
+                            onClick = { viewModel.toggleFitEntirePhone() },
                             modifier = Modifier.testTag("fit_phone_screen_button")
                         ) {
                             Icon(

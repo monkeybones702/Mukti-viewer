@@ -241,7 +241,7 @@ fun PhoneEmulatorFrame(
                 brush = Brush.verticalGradient(
                     listOf(
                         PhoneBezelBorder,
-                        if (window.loginState == LoginState.FAILED_REQUIRES_PIP.name) WarningAmber else NeonCyan.copy(alpha = 0.4f),
+                        if (window.loginState == LoginState.FAILED_REQUIRES_PIP) WarningAmber else NeonCyan.copy(alpha = 0.4f),
                         PhoneBezelBorder
                     )
                 ),

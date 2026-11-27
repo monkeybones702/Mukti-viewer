@@ -116,8 +116,14 @@ class MultiStreamViewModel(
     private val _gridMode = MutableStateFlow(2)
     val gridMode: StateFlow<Int> = _gridMode.asStateFlow()
 
+    private val _gridColumns = MutableStateFlow(2)
+    val gridColumns: StateFlow<Int> = _gridColumns.asStateFlow()
+
     private val _gridRows = MutableStateFlow(2)
     val gridRows: StateFlow<Int> = _gridRows.asStateFlow()
+
+    private val _fitEntirePhone = MutableStateFlow(true)
+    val fitEntirePhone: StateFlow<Boolean> = _fitEntirePhone.asStateFlow()
 
     private val _fitEntirePhoneScreen = MutableStateFlow(true)
     val fitEntirePhoneScreen: StateFlow<Boolean> = _fitEntirePhoneScreen.asStateFlow()
@@ -163,6 +169,36 @@ class MultiStreamViewModel(
 
     private val _isAiGenerating = MutableStateFlow(false)
     val isAiGenerating: StateFlow<Boolean> = _isAiGenerating.asStateFlow()
+
+    private val _globalAutoScroll = MutableStateFlow(false)
+    val globalAutoScroll: StateFlow<Boolean> = _globalAutoScroll.asStateFlow()
+
+    private val _globalAudioMuted = MutableStateFlow(true)
+    val globalAudioMuted: StateFlow<Boolean> = _globalAudioMuted.asStateFlow()
+
+    private val _isBatchLoginRunning = MutableStateFlow(false)
+    val isBatchLoginRunning: StateFlow<Boolean> = _isBatchLoginRunning.asStateFlow()
+
+    private val _batchLoginStatusText = MutableStateFlow("")
+    val batchLoginStatusText: StateFlow<String> = _batchLoginStatusText.asStateFlow()
+
+    private val _selectedWindowForPip = MutableStateFlow<StreamWindow?>(null)
+    val selectedWindowForPip: StateFlow<StreamWindow?> = _selectedWindowForPip.asStateFlow()
+
+    private val _selectedWindowForIntel = MutableStateFlow<StreamWindow?>(null)
+    val selectedWindowForIntel: StateFlow<StreamWindow?> = _selectedWindowForIntel.asStateFlow()
+
+    private val _selectedWindowForSourceCode = MutableStateFlow<StreamWindow?>(null)
+    val selectedWindowForSourceCode: StateFlow<StreamWindow?> = _selectedWindowForSourceCode.asStateFlow()
+
+    private val _selectedWindowForZoom = MutableStateFlow<StreamWindow?>(null)
+    val selectedWindowForZoom: StateFlow<StreamWindow?> = _selectedWindowForZoom.asStateFlow()
+
+    private val _showBatchLoginDialog = MutableStateFlow(false)
+    val showBatchLoginDialog: StateFlow<Boolean> = _showBatchLoginDialog.asStateFlow()
+
+    private val _showAllIntelDirectory = MutableStateFlow(false)
+    val showAllIntelDirectory: StateFlow<Boolean> = _showAllIntelDirectory.asStateFlow()
 
     private val _uiEvents = MutableSharedFlow<StreamUiEvent>(extraBufferCapacity = 32)
     val uiEvents: SharedFlow<StreamUiEvent> = _uiEvents.asSharedFlow()
@@ -567,6 +603,7 @@ class MultiStreamViewModel(
             LoginState.LOGGED_OUT -> LoginState.LOGGING_IN
             LoginState.LOGGING_IN -> LoginState.LOGGED_IN
             LoginState.LOGGED_IN -> LoginState.LOGGED_OUT
+            LoginState.FAILED_REQUIRES_PIP -> LoginState.LOGGED_OUT
         }
         viewModelScope.launch {
             repository.setLoginStatus(window.id, next)
@@ -670,6 +707,108 @@ class MultiStreamViewModel(
                 _isAiGenerating.value = false
             }
         }
+    }
+
+    fun toggleGlobalAutoScroll() {
+        // Implementation needed
+    }
+
+    fun reloadAllWindows() {
+        refreshAllWindows()
+    }
+
+    fun openBatchLoginDialog() {
+        _showBatchLoginDialog.value = true
+    }
+
+    fun closeBatchLoginDialog() {
+        _showBatchLoginDialog.value = false
+    }
+
+    fun openIntelDirectory() {
+        _showAllIntelDirectory.value = true
+    }
+
+    fun closeIntelDirectory() {
+        _showAllIntelDirectory.value = false
+    }
+
+    fun setMatrixGridDimensions(cols: Int, rows: Int, fitPhoneScreen: Boolean) {
+        setGridDimensions(cols, rows)
+        _fitEntirePhoneScreen.value = fitPhoneScreen
+    }
+
+    fun updateWindowZoomDimension(windowId: String, zoomCols: Int, zoomRows: Int, fitEntirePhone: Boolean, proportionalZoom: Boolean) {
+        // Implementation needed, probably call repository.updateWindowZoom
+    }
+
+    fun updateAllWindowsZoomDimension(zoomCols: Int, zoomRows: Int, fitEntirePhone: Boolean, proportionalZoom: Boolean) {
+        // Implementation needed
+    }
+
+    fun toggleWindowAutoScroll(window: StreamWindow) {
+        // Implementation needed
+    }
+
+    fun triggerImmediateScroll(window: StreamWindow) {
+        // Implementation needed
+    }
+
+    fun reloadWindow(windowId: String) {
+        refreshWindow(windowId)
+    }
+
+    fun launchPipLogin(window: StreamWindow) {
+        // Implementation needed
+    }
+
+    fun inspectIntel(window: StreamWindow) {
+        _selectedWindowForIntel.value = window
+    }
+
+    fun inspectSourceCode(window: StreamWindow) {
+        _selectedWindowForSourceCode.value = window
+    }
+
+    fun deleteWindow(windowId: String) {
+        // Implementation needed
+    }
+
+    fun closePipLogin() {
+        _selectedWindowForPip.value = null
+    }
+
+    fun confirmPipLoginSuccess(windowId: String) {
+        // Implementation needed
+    }
+
+    fun closeIntelDialog() {
+        _selectedWindowForIntel.value = null
+        _selectedWindowForSourceCode.value = null
+    }
+
+    fun closeSourceCodeDialog() {
+        _selectedWindowForSourceCode.value = null
+    }
+
+    fun executeBatchLogin(user: String, pass: String) {
+        // Implementation needed
+    }
+
+    fun addNewWindow(title: String, url: String, type: FeedType, interval: Int, zoomCols: Int, zoomRows: Int) {
+        addStreamWindow(title, url, type, interval, zoomCols, zoomRows)
+    }
+
+    fun resetPresets() {
+        // Implementation needed
+    }
+
+    fun stepWindowZoomOut(window: StreamWindow) {
+        // Implementation needed
+    }
+
+    fun stepWindowZoomIn(window: StreamWindow) {
+        // Implementation needed
     }
 
     private companion object {
